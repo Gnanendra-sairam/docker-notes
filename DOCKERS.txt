@@ -1,0 +1,128 @@
+DOCKERS:
+in normal we have the servers then we get updated to virtual machines and from vm to we get update to the containers  
+virtual machine :A hypervisor (also known as a virtual machine monitor) sits on top of the physical hardware and allows multiple VMs to run on a single physical server and each      
+                 vm will have the different operating systems 
+containers(docker) :  A container engine like Docker runs on the host operating system and allows multiple containers to run on the same OS kernel. All the containers use the                                      
+                      same operating system so it is light in weight and the isolation is also medium
+the size vm is in giga bites and the size of the container is in mega bites
+the vm take more time to start it need to boot up the gust and host os but in the case of container it will take very less time compared to vm 
+
+Aspect	        	 Traditional Servers	 	 Virtual Machines	  	Containers
+
+Isolation	   	 Low   				High		  	 	Medium
+Overhead		High (dedicated hardware)	Medium (full OS per VM)		Low (shared OS kernel)
+Resource Utilization	Low to Medium			Medium to High			High
+Startup Time		Slow (hardware boot)		Medium (OS boot)		Fast (container startup)
+Scalability		Difficult (add more servers)	Easier (add more VMs)		Very easy (add more containers)
+Flexibility		Limited (one OS per server)	High (different OSes per VM)	Medium (same OS, different environments)
+
+TO RUN A CONTAINER IN THE CLOUD:
+================================-----
+First we have to create a lunch a instance 
+after that we have to connect to that instance 
+then change to root user -->sudo su
+Now on the top of the host os we have to install "container engine" for this we use the cmd-->snap install docker/apt install docker
+To install a image over the container engine we cmd from docker hub like-->docker pull httpd/docker pull ngnix 
+To check the images we use the cmd -->docker images 
+If we run that image it will change into the container the cmd to run the image is-->docker run -d httpd/docker run -d ngnix
+to see the containers the command is-->docker ps
+to connect to container the command to it is-->docker exec -it <container id> /bin/bash
+Now we can lunch the webpage in container by using the commands like-->ls , go to directory that has the index.html and lunch it
+no give cmd-->exit
+then you will connect to host os then give cmd like-->docker run -d -p80:80 httpd
+fist 80 the port you will assign to your container it can be any port by enabled when you are lunching the instance 
+
+
+
+CONTAINERIZATION:-Containerization is the packaging of software code with just the operating system (OS) libraries and dependencies required to run the code to create a single lightweight executable—called a container—that runs consistently on any infrastructure.
+
+
+
+DOCKER BASIC COMMANDS:-
+======================
+--> snap install docker (it is used to install and setup container engine)
+-->docker pull <image name> (it is used to pull the image form the docker hub to your system )
+eg : docker pull httpd/ docker pull ngnix
+-->docker images (is used to see all the images)
+-->docker run <image name> (it is used to run a image , we know that after running the image it change into the container )
+eg : docker run httpd/docker pull ngnix
+-->docker rmi <image id> (used to remove the image)
+-->docker rm <image name> (used to remove the image)
+-->docker run -d <image name> (it is used to run the image in the detached mode)
+-->docker ps (list the running containers)
+-->docker stop <container id> (used to stop the running container)
+-->docker start <container id> (used to restart the container)
+-->docker ps -a (lists the running and stopped containers)
+-->docker run <image name>:<version>(used for pull and run the image)
+eg: docker redis:4.0
+-->docker rename <current name> <new name> (used to rename the container)
+mapping of the container port with the host port 
+-->docker run -d -p<container port>:<host port> <container name>
+ eg : docker run -d -p3000:80 httpd
+(3000 is the port that you are assigning to the container 
+ make sure that both the ports are enable in the host or not
+ do the mapping in the host server not in the container)
+-->docker exec -it <container id> /bin/bash (used connect to container)
+
+
+TO RUN A APPLICATION IN THE CONTAINER :-
+======================================
+-->first you have to lunch a ec2mv instance by allowing the ports like http, https, ssh, all traffic
+-->then connect to the instance 
+-->connect to root user (sudo su) then update it (apt update)
+--> after connecting install the container engine(snap install docker)
+-->then pull the image from the docker hub(docker pull httpd/docker pull <image name>)
+-->then watch the images(docker images)
+-->then run the image(docker run -d <image name>) after running the image is changed as the container
+-->then watch the containers(docker ps)
+-->then connect to the container(docker exec -it <container id> /bin/bash)
+-->after connecting to the container give (ls)
+-->then change the directory to (cd usr)
+-->give(ls)
+-->then change the directory to (cd local)
+-->give(ls)
+-->then change the directory to (cd apache2) 
+-->give (ls)
+-->in that list you will find the htdocs
+-->delete the htdocs file (rm -r htdocs)
+-->note the location of htdocs file /use/local/apache2
+-->the above 8 steps will depend on the type of the image you are pulling)
+-->exit from the container and connect to the host(exit)
+-->now install apache2 (apt install apache2)
+-->then move to the directory /home/ubuntu
+-->install  git(apt install git)
+-->then do git in it (git init)
+-->then clone the link from the GitHub(git clone <link of application from GitHub)
+-->give(ls)
+-->you will find the your application file then change that file into htdocs(mv <file name> htdocs)
+-->now copy this htdocs file in to the container and to the location where the htdocs file present(docker cp <file name> <container id>:destination path)
+   eg:(docker cp htdocs <container id>:/use/local/apache2
+-->connect to container and check is it copied or not
+-->then exit from the container 
+-->assign port to container(docker run -d -p<container port>:<host port> <container name>)
+-->then give the (docker ps)
+-->then you will get the new container id
+-->then copy it to that id
+note: we install git and clone the application in the host and then we copied to container because the container is light in weight we cant perform all this activities in container 
+
+
+ TO CONVERT THE CONTAINER INTO IMAGE AND SAVE DOCKERHUB REPOSITORY:-
+================================================================= 
+-->first we have to login to the docker hub then create a repository 
+-->first create a container as shown above
+now the task is to convert that container into image and save it in the docker hub repository 
+-->after making changes in container connect host by giving command exit
+-->then give command as (docker login)
+then it asks the username and password of docker hub then give it
+-->now convert container into the image (docker commit <container id>)
+-->then give (docker images ) you will find new image with name none 
+-->now give a name for image (docker tag <image id> name:tag)
+eg: docker tag <image id> sai:v1
+-->then give command as (docker tag <image id> docker hub username/repository name:tag)
+eg: docker tag <image id> gutlapallisairam/manoj:v1
+-->now push this image in to container (docker push docker hub username/repository name:tag)
+
+
+DOCKER FILE :-
+============
+A Dockerfile is a text file that contains a series of instructions used to build a Docker image. Each instruction in the Dockerfile creates a layer in the image, and when executed together, they define the environment and software configuration needed for an application to run.

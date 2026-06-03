@@ -1,0 +1,215 @@
+What is container?
+==================
+A way to package application with all necessary dependencies and configuration.
+The container is a portable artifact easily shared and moved around makes development and deployment more efficient. 
+
+Where do containers live?
+=========================
+Container images are present in the repository. The repository can be public or private. some company's use the private repository some use the public repository like dockerhub.
+
+How containers improve the application development?
+===================================================
+before containers the installation process is different on each os environment. many steps something may go wrong
+
+after containers you no need to install the dependences on your server os. the container has it own isolated Linux os. package with all needed configuration inside one container. we can download and run container with one command the command is not os dependent. we can run the same app with different versions because the each container has isolated os so they wont interact so no issue 
+
+How containers improve the deployment?
+======================================
+before the containers configuration on the server. dependences version conflict .misunderstand between the development and operations team due to textual guide of deployment.
+
+after the containers development and operations work together to package application in a container. no environmental configuration needed on server except the docker runtime.
+
+what is container in technical?
+===============================
+a container is a layer of images.
+mostly the base image is Linux due to it is small in size.
+application image is on top.  
+
+How to install and run a container in local machine?
+====================================================
+--> Go to the docker hub
+--> search for an image (ex: postgres)
+-->you can find the different versions of the postgres
+-->since the docker hub is a public repository we no need to login , no authentication ,we can pull the image easy way with one command 
+--> docker run <image_name>:<version>
+this is the command used to run the docker image. if you not mention the version it will install the latest version.
+
+we know that container is a layer of images if we download one version first and try to download the second version of it. it will not download the same layers present in version. it will download the layers that are different. this will save the Disk space , Download time
+
+-->docker ps
+it is command used to see all containers that are running 
+
+docker image vs docker container
+================================
+docker image:
+the image is the actual package that contains all dependencies and configuration. the image is the artifact that can move around.
+
+docker container:
+when we run the docker image the it starts the application and container environment is created.
+when we run a docker image then it is docker container.
+
+Docker vs virtual machine:
+========================= 
+DOCKERS:
+in normal we have the servers then we get updated to virtual machines and from vm to we get update to the containers  
+virtual machine :A hypervisor (also known as a virtual machine monitor) sits on top of the physical hardware and allows multiple VMs to run on a single physical server and each      
+                 vm will have the different operating systems 
+containers(docker) :  A container engine like Docker runs on the host operating system and allows multiple containers to run on the same OS kernel. All the containers use the                                      
+                      same operating system so it is light in weight and the isolation is also medium
+the size vm is in giga bites and the size of the container is in mega bites
+the vm take more time to start it need to boot up the gust and host os but in the case of container it will take very less time compared to vm 
+
+Aspect	        	 Traditional Servers	 	 Virtual Machines	  	Containers
+
+Isolation	   	 Low   				High		  	 	Medium
+Overhead		High (dedicated hardware)	Medium (full OS per VM)		Low (shared OS kernel)
+Resource Utilization	Low to Medium			Medium to High			High
+Startup Time		Slow (hardware boot)		Medium (OS boot)		Fast (container startup)
+Scalability		Difficult (add more servers)	Easier (add more VMs)		Very easy (add more containers)
+Flexibility		Limited (one OS per server)	High (different OSes per VM)	Medium (same OS, different environments)
+
+On Linux servers, Docker runs containers directly using the host Linux kernel.
+On Windows or macOS, Docker uses a lightweight Linux VM to provide the kernel required by containers
+we studied above the technical structure of container is Linux base image it is (Base image = Linux file system, NOT Linux kernel)
+ 
+Even though all containers share the same Linux kernel, they are isolated using built-in Linux kernel features. **Namespaces** give each container its own isolated view of the system, so a container can see only its own processes, network interfaces, users, and filesystem, not those of other containers or the host. At the same time, **cgroups (control groups)** limit how much CPU, memory, and other resources a container can use, preventing it from affecting others. Filesystem isolation ensures each container works in its own directory structure with separate writable layers. Because of this, containers behave like independent environments even though they run on the same kernel—similar to multiple users logged into the same operating system, where each user sees only their own files and processes while sharing the same OS underneath.
+
+
+Docker Installation and run a container in cloud:
+=================================================
+First we have to create a lunch an instance 
+after that we have to connect to that instance 
+then change to root user -->sudo su
+Now on the top of the host os we have to install "container engine" for this we use the cmd-->snap install docker/apt install docker.io -y
+To install a image over the container engine we cmd from docker hub like-->docker pull httpd/docker pull nginx 
+To check the images we use the cmd -->docker images 
+If we run that image it will change into the container the cmd to run the image is-->docker run -d httpd/docker run -d nginx
+to see the containers the command is-->docker ps
+to connect to container the command to it is-->docker exec -it <container id> /bin/bash
+Now we can lunch the webpage in container by using the commands like-->ls , go to directory that has the index.html and lunch it
+no give cmd-->exit
+then you will connect to host os then give cmd like-->docker run -d -p80:80 httpd
+fist 80 the port you will assign to your container it can be any port by enabled when you are lunching the instance 
+
+DOCKER BASIC COMMANDS:-
+======================
+--> snap install docker /apt install docker.io -y (it is used to install and setup container engine)
+-->docker pull <image name> (it is used to pull the image form the docker hub to your system )
+eg : docker pull httpd/ docker pull nginx
+-->docker images (is used to see all the images)
+-->docker run <image name> (it is used to pulls the image and run a image , we know that after running the image it change into the container )
+eg : docker run httpd/docker pull nginx
+-->docker rmi <image id> (used to remove the image)
+-->docker rm <container id> (used to remove the container)
+-->docker run -d <image name> (it is used to run the image in the detached mode)
+-->docker ps (list the running containers)
+-->docker stop <container id> (used to stop the running container)
+-->docker start <container id> (used to restart the container)
+-->docker ps -a (lists the running and stopped containers)
+-->docker run <image name>:<version>(used for pull and run the image)
+eg: docker redis:4.0
+-->docker rename <current name> <new name> (used to rename the container)
+mapping of the container port with the host port 
+-->docker run -d -p<host port>:<container port> <image>
+ eg : docker run -d -p3000:80 httpd
+(3000 is the port that you are assigning to the container 
+ make sure that both the ports are enable in the host or not
+ do the mapping in the host server not in the container)
+-->docker exec -it <container id> /bin/bash (used connect to container)
+-->docker logs <container_id_or_name>  (The docker logs command is used to view the output (logs) produced by a running or stopped container.)
+
+
+
+Creating a Private Docker Image Repository Using AWS ECR:
+=======================================================
+1. Introduction
+A private Docker repository is used to securely store Docker images so that only authorized users or services can access them.
+In AWS, the private Docker registry service is called Amazon Elastic Container Registry (ECR).
+ECR is a fully managed service that allows you to store, manage, and deploy Docker container images securely.
+2. What is Amazon ECR?
+Amazon ECR is a managed container image registry provided by AWS. It integrates tightly with AWS services and IAM for secure access.
+Key Features:
+Supports private repositories
+Secure authentication using AWS IAM
+Stores Docker images with multiple tags (versions)
+Integrates with EC2, ECS, EKS
+3. Creating a Private Repository in AWS ECR
+Follow these steps to create a private Docker image repository:
+1. Log in to the AWS Management Console
+2. Search for ECR
+3. Click on Create repository
+4. Select Private repository
+5. Enter a repository name
+   Example: `my-app`=
+6. Click Create repository
+Once completed, a private repository is created to store Docker images.
+
+4. Understanding Repositories and Image Tags
+
+A **single ECR repository** is meant for **one application**
+You **cannot push multiple different applications** into the same repository
+You **can push multiple versions** of the same image using **tags**
+Example:
+my-app:latest
+my-app:v1
+my-app:v2
+All these versions belong to the **same repository (`my-app`)**.
+
+5. Authenticating Docker with AWS ECR
+Before pushing an image, Docker must be authenticated with ECR.
+5.1 Configure AWS CLI
+Run the following command:
+aws configure
+Provide:
+AWS Access Key
+AWS Secret Key
+Region (example: `us-east-1`)
+Output format
+
+5.2 Login to ECR
+1. Open your ECR repository
+2. Click **View push commands**
+3. Copy the login command
+
+Example:
+aws ecr get-login-password --region us-east-1 \
+| docker login --username AWS --password-stdin <account-id>.dkr.ecr.us-east-1.amazonaws.com
+
+This command authenticates Docker with the private ECR registry.
+
+
+6. Building a Docker Image
+Build the Docker image locally using:
+docker build -t my-app .
+This creates a Docker image named `my-app`.
+
+7. Tagging the Docker Image for ECR
+Docker images must follow this format when pushing to a registry:
+<registry-domain>/<repository-name>:<tag>
+Example:
+docker tag my-app:latest \
+<account-id>.dkr.ecr.us-east-1.amazonaws.com/my-app:latest
+Purpose of `docker tag`:
+Renames the image
+Specifies **where the image should be stored**
+Links the image to a specific ECR repository
+
+8. Pushing the Image to the Private Repository
+Push the tagged image using:
+docker push <account-id>.dkr.ecr.us-east-1.amazonaws.com/my-app:latest
+After this step, the image is securely stored in AWS ECR.
+
+9. Complete Workflow Summary
+
+1. Create a private ECR repository
+2. Configure AWS CLI
+3. Login to ECR using Docker
+4. Build the Docker image
+5. Tag the image with the ECR URI
+6. Push the image to ECR
+
+10. Interview Summary
+Amazon ECR is a private Docker registry in AWS used to store container images securely.
+We authenticate using AWS CLI, tag Docker images with the ECR repository URI, and push them using Docker commands.**
+
+
